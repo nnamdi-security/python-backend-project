@@ -80,3 +80,19 @@ def get_one_book(book_id):
             return book
 
     return None    
+
+
+def add_new_book(title, author, status):
+    new_id = len(initial_books) + 1
+
+    new_book = {
+        "id": new_id,
+        "title": title,
+        "author": author,
+        "status": status
+    }
+
+    initial_books.append(new_book)
+    save_books(initial_books)
+
+    return new_book

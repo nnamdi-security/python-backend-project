@@ -1,5 +1,5 @@
 from library.data_storage import load_books, save_books
-from library.books import get_all_books, get_one_book
+from library.books import get_all_books, get_one_book, add_new_book
 
 def book_request(request_method):
     parts = request_method.split()
@@ -17,6 +17,15 @@ def book_request(request_method):
             return 404, "There is no such book in the liberary for now."
 
         return 200, book
+
+    if parts[0] == "POST" and parts[1] == "book":
+        title = input("title: ")
+        author = input("author: ")
+        status = input("status: ")
+
+        new_book = add_new_book(title, author, status)
+
+        return 201, new_book
 
     return 400, "I cannot read this slip"
 

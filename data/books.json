@@ -58,5 +58,11 @@
         "title": "Half of a Yellow Sun",
         "author": "Chimamanda Adichie",
         "status": "on shelf"
+    },
+    {
+        "id": 11,
+        "title": "7 Habits of Highly Effective People",
+        "author": "Stephen R. Covey",
+        "status": "on shelf"
     }
 ]
