@@ -1,4 +1,6 @@
-books = [
+from library.data_storage import load_books, save_books
+
+initial_books = [
     {
         "id": 1,
         "title": "Things Fall Apart",
@@ -61,3 +63,20 @@ books = [
     }
 ]
 
+books = load_books()
+
+if books is None:
+    books = initial_books
+    save_books(books)
+
+
+def get_all_books():
+    return books
+
+
+def get_one_book(book_id):
+    for book in books:
+        if book["id"] == book_id:
+            return book
+
+    return None    
